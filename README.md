@@ -1,6 +1,6 @@
 ## Neon-Migrator 
 
-#### A blazing-fast, ultra-lightweight tool for migrating or exporting terabyte-scale Apache Cassandra data to any destination, with seamless resume support for uninterrupted transfers.
+#### A blazing-fast, ultra-lightweight tool for migrating/exporting Terabyte-Scale Apache Cassandra data to any destination, with resume support for uninterrupted transfers.
 
 ### Features
 - Export data from cassandra to any other database.
@@ -46,6 +46,10 @@
   - `curl http://localhost:3000/status`
 - To stop the export, you can stop the server
 - You can see your data being exported to the console
+- Cleanup
+  - Finally to remove the cassandra container and cleanup, run
+    - `docker stop cassandra`
+    - `docker rm cassandra`
 
 ### Installation
 - Clone the repository
