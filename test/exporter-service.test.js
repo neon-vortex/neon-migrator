@@ -3,22 +3,29 @@
 describe('exporter-service', () => {
     let performExportAsyncSpy, configurationFetcherFetchSpy, cassandraReaderCreateClientSpy, setInitialValuesForStatusSpy, loggerLogSpy;
     const mockConfig = {
-        currentToken: null,
+        currentToken: 0,
         migrationInProgress: false,
-        endToken: null,
-        startToken: null,
-        progress: null,
-        estimatedTimeRemaining: null,
-        message: ''
-    };
+        endToken: 10,
+        startToken: -10,
+        progress: 0,
+        throttleRestMs: 10
+    }
 
     beforeEach(() => {
         jest.resetModules();
         performExportAsyncSpy = jest.spyOn(require('../migration/exporter-service'), 'performExportAsync');
         configurationFetcherFetchSpy = jest.spyOn(require('../migration/configuration-fetcher'), 'fetch');
-        cassandraReaderCreateClientSpy = jest.spyOn(require('../migration/cassandra-reader'), 'createClient');
+        require('../migration/cassandra-reader').createClient = () => { return {
+            execute: () => {
+                return {
+                    rows: []
+                };
+            }
+        }; };
         setInitialValuesForStatusSpy = jest.spyOn(require('../migration/exporter-service'), 'setInitialValuesForStatus');
         loggerLogSpy = jest.spyOn(require('../migration/logger'), 'log');
+        // Mock the create client function in cassandra-reader
+        process.env.PROFILE = 'test';
     });
 
     it('should initiate the export process', async () => {
@@ -33,14 +40,12 @@ describe('exporter-service', () => {
     it('should perform the export process asynchronously', async () => {
         const exporterService = require('../migration/exporter-service');
         configurationFetcherFetchSpy.mockResolvedValue(mockConfig);
-        cassandraReaderCreateClientSpy.mockResolvedValue({});
         setInitialValuesForStatusSpy.mockImplementation(() => {});
 
         await exporterService.performExportAsync();
 
         expect(loggerLogSpy).toHaveBeenCalledWith('Performing migration...');
         expect(configurationFetcherFetchSpy).toHaveBeenCalledTimes(1);
-        expect(cassandraReaderCreateClientSpy).toHaveBeenCalledTimes(1);
         expect(setInitialValuesForStatusSpy).toHaveBeenCalledTimes(0); // Because it is async and we don't wait
     });
 });

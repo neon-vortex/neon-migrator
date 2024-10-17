@@ -27,8 +27,7 @@
 ### Quick Start
 - Clone the repository
 - Run `npm install` to install the dependencies
-- Start the tool by running 
-   - `PORT=3000 npm run start`
+- Run the neon-migrator server using `PORT=3000 npm run start` to start the server on port 3000 (Alternatively, you can choose any other port as well)
 - Run cassandra locally using docker by running the following command:
   - `docker run --name cassandra-neon-migrator -p 9042:9042 -d cassandra:latest`
 - Wait for the cassandra cluster to start, it can take a few minutes (~5 minutes). You can check the status using
@@ -40,7 +39,6 @@
   - Insert some data into the table
   - `docker exec -it cassandra-neon-migrator cqlsh -e "UPDATE your_keyspace_here.your_table_here SET column_1 = 'test_value_1' WHERE your_primary_key_column_here = 'test_key_1';"`
 - The config.json file already has, out of the box, the default values already set for the source and table details
-- Run the neon-migrator server using `PORT=3000 npm run start` to start the server on port 3000 (Alternatively, you can choose any other port as well)
 - Start the export on another terminal window by running
   - `curl http://localhost:3000/export`
 - You should see the data being exported to the server console and with the message "Successfully exported all rows"
@@ -107,8 +105,8 @@
           ```
 
 ### Resume support
-- In case of a failure, the tool will stop the export and store the current token in the config.json file
-- If the tool is crashed/restarted, it will write the crash status to current_status.log file in the project's root directory
+- In case of a failure, the tool will stop the export and store the current token in the current_status.log file
+- If the tool has crashed/restarted, it will write the crash status to current_status.log file in the project's root directory
 - you can get the current token from the current_status.log file and update the config.json file with it
 - Once the config.json file is updated, you can start the migration again using the above-mentioned steps
 
@@ -118,6 +116,5 @@
 
 ### Contributing
 - We welcome contributions to this project
-- Please raise a PR with the changes you want to make
-- Before submitting a PR, please run the tests using `npm run test` to ensure that the changes do not break the existing functionality
+- Please raise a pull request with the changes you want to make
 

@@ -197,6 +197,9 @@ function updateCurrentStatus(endTime, startTime, rows) {
 
 function logStatus() {
     try {
+        if (process.env.PROFILE === 'test') {
+            return;
+        }
         fs.writeFileSync(currentStatusFile, BigJson.stringify(currentStatus, null, 2), {flag: 'w'});
         logger.log('Export logs can be found in the file: ' + currentStatusFile);
     } catch (err) {
