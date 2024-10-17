@@ -66,7 +66,6 @@
     - `currentToken`: The token from which the export should start (useful for resuming the export from where it left off)
     - `maxPossibleTokensInGroup`: The number of tokens to be exported in a single batch
     - `throttleRestMs`: The time to wait before starting the next batch of export, to not overload the source cluster
-- Please note that any number larger than 2^54 should be under double quoted strings as JavaScript does not accurately represent numbers larger than 2^54 and the tool has to parse them as a big integer
 
 ### Customization
 - The tool writes the data to the console by default
