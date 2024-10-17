@@ -1,3 +1,4 @@
 node_modules
 current_status.log
 config.json
+.idea/
