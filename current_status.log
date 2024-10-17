@@ -1,8 +1,34 @@
 {
   "migrationInProgress": false,
-  "startToken": null,
-  "endToken": null,
-  "currentToken": null,
+  "startToken": -9223372036854775808,
+  "endToken": 9223372036854775808,
+  "currentToken": -9223372036854775808,
   "progress": 0,
-  "estimatedTimeRemaining": null
+  "estimatedTimeRemaining": null,
+  "contactPoints": [
+    "localhost:9042"
+  ],
+  "username": "your_username_here",
+  "password": "your_password_here",
+  "keyspace": "your_keyspace_here",
+  "table": "your_table_here",
+  "primaryKeyColumnName": "your_primary_key_column_here",
+  "maxPossibleTokensInGroup": 60000000000000,
+  "throttleRestMs": 100,
+  "localDataCenter": "datacenter1",
+  "totalGroups": 307446,
+  "totalTokens": 18446744073709551616,
+  "error": {
+    "name": "ResponseError",
+    "info": "Represents an error message from the server",
+    "message": "Keyspace 'your_keyspace_here' does not exist",
+    "code": 8704
+  },
+  "rowsCompleted": 0,
+  "lastRowsReadSize": 0,
+  "progressPercentage": 100,
+  "estimatedTimeRemainingMs": 0,
+  "migrationStartTimeMs": 1729123658659,
+  "failedRows": 0,
+  "estimatedTimeRemainingMsWords": "00:00:00"
 }

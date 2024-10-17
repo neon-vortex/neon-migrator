@@ -18,6 +18,7 @@
 - If there are write operations being performed on the table while the export is in progress, the data might not be consistent. 
 - You might want to consider writing to both the tables (original and the new table) at the same time to avoid data inconsistency if you want to write to the original table while exporting.
 - Delete operations being performed on the original table, while the export is in progress, might not be captured by this tool.
+- Currently, there can be only one export in progress. If you want muiltiple exports in parallel, you can run multiple instances of the tool on different ports.
 
 ### Pre-requisites
 - Node.js 16.x or above
@@ -34,15 +35,15 @@
   - `bash check-status-of-local-cassandra.sh`
 - Once the cassandra container has initialized, proceed 
 - Create a keyspace and a table in the cassandra cluster
-  - `docker exec -it cassandra cqlsh -e "CREATE KEYSPACE your_keyspace_here WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};"`
-  - `docker exec -it cassandra cqlsh -e "CREATE TABLE your_keyspace_here.your_table_here (your_primary_key_column_here text PRIMARY KEY, column_1 text);"`
+  - `docker exec -it cassandra-neon-migrator cqlsh -e "CREATE KEYSPACE your_keyspace_here WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};"`
+  - `docker exec -it cassandra-neon-migrator cqlsh -e "CREATE TABLE your_keyspace_here.your_table_here (your_primary_key_column_here text PRIMARY KEY, column_1 text);"`
   - Insert some data into the table
-  - `docker exec -it cassandra cqlsh -e "UPDATE your_keyspace_here.your_table_here SET column_1 = 'test_value_1' WHERE your_primary_key_column_here = 'test_key_1';"`
+  - `docker exec -it cassandra-neon-migrator cqlsh -e "UPDATE your_keyspace_here.your_table_here SET column_1 = 'test_value_1' WHERE your_primary_key_column_here = 'test_key_1';"`
 - The config.json file already has, out of the box, the default values already set for the source and table details
 - Run the neon-migrator server using `PORT=3000 npm run start` to start the server on port 3000 (Alternatively, you can choose any other port as well)
 - Start the export on another terminal window by running
   - `curl http://localhost:3000/export`
-- You should see the data being exported to the console
+- You should see the data being exported to the console and with the message "Successfully exported all rows"
 - To get the status of the migration, run
   - `curl http://localhost:3000/status`
 - To stop the export, you can stop the server
