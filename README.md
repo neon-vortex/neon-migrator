@@ -43,7 +43,7 @@
 - Run the neon-migrator server using `PORT=3000 npm run start` to start the server on port 3000 (Alternatively, you can choose any other port as well)
 - Start the export on another terminal window by running
   - `curl http://localhost:3000/export`
-- You should see the data being exported to the console and with the message "Successfully exported all rows"
+- You should see the data being exported to the server console and with the message "Successfully exported all rows"
 - To get the status of the migration, run
   - `curl http://localhost:3000/status`
 - To stop the export, you can stop the server
