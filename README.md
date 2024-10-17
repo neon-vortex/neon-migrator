@@ -107,7 +107,7 @@
 - In case of a failure, the tool will stop the export and store the current token in the current_status.log file
 - If the tool has crashed/restarted, it will write the crash status to current_status.log file in the project's root directory
 - you can get the current token from the current_status.log file and update the config.json file with it
-- Once the config.json file is updated, you can start the migration again using the above-mentioned steps
+- Once the config.json file is updated, you can start the migration again using the above-mentioned steps. You do not have to restart the server
 
 ### Logging
 - The tool logs all the events to the console
