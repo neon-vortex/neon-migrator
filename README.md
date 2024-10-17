@@ -15,8 +15,8 @@
 - By default, this tool will write the data to your console 
 - This can be changed by replacing the code section described later in this document to any business logic you want
 - This works great for read only tables 
-- If there are write operations being performed on the table, the data might not be consistent. 
-- You might want to consider writing to both the tables (original and the new table) at the same time to avoid data inconsistency.
+- If there are write operations being performed on the table while the export is in progress, the data might not be consistent. 
+- You might want to consider writing to both the tables (original and the new table) at the same time to avoid data inconsistency if you want to write to the original table while exporting.
 - Delete operations being performed on the original table, while the export is in progress, might not be captured by this tool.
 
 ### Pre-requisites
@@ -29,8 +29,9 @@
 - Start the tool by running 
    - `PORT=3000 npm run start`
 - Run cassandra locally using docker by running the following command:
-  - `docker run --name cassandra -p 9042:9042 -d cassandra:latest`
-- Wait for the cassandra cluster to start, it can take a few minutes. You can check the status logs using `docker logs -f cassandra`
+  - `docker run --name cassandra-neon-migrator -p 9042:9042 -d cassandra:latest`
+- Wait for the cassandra cluster to start, it can take a few minutes (~5 minutes). You can check the status using
+  - `bash check-status-of-local-cassandra.sh`
 - Once the cassandra container has initialized, proceed 
 - Create a keyspace and a table in the cassandra cluster
   - `docker exec -it cassandra cqlsh -e "CREATE KEYSPACE your_keyspace_here WITH REPLICATION = {'class': 'SimpleStrategy', 'replication_factor': 1};"`
@@ -48,8 +49,8 @@
 - You can see your data being exported to the console
 - Cleanup
   - Finally to remove the cassandra container and cleanup, run
-    - `docker stop cassandra`
-    - `docker rm cassandra`
+    - `docker stop cassandra-neon-migrator`
+    - `docker rm cassandra-neon-migrator`
 
 ### Installation
 - Clone the repository
